@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sudo:*)",
+      "Bash(xcodebuild:*)",
+      "Bash(killall:*)",
+      "Bash(open:*)"
+    ]
+  }
+}

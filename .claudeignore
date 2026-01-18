@@ -1,0 +1,17 @@
+# Xcode
+xcuserdata/
+*.xcworkspace
+DerivedData/
+build/
+
+# macOS
+.DS_Store
+
+# Generated files
+*.generated.swift
+
+# SPM
+.swiftpm/
+
+# Package artifacts
+.build/
