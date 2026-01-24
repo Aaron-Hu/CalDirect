@@ -38,10 +38,15 @@ class ScheduleService: ObservableObject {
     private let supabase: SupabaseClient
 
     init() {
-        // 使用新版 Supabase SDK 的初始化方式
+        // 配置 Supabase 客户端选项，启用新的 session 行为
         self.supabase = SupabaseClient(
             supabaseURL: AppConfig.supabaseURL,
-            supabaseKey: AppConfig.supabaseAnonKey
+            supabaseKey: AppConfig.supabaseAnonKey,
+            options: .init(
+                auth: .init(
+                    emitLocalSessionAsInitialSession: true
+                )
+            )
         )
     }
 
@@ -71,6 +76,7 @@ class ScheduleService: ObservableObject {
             return Schedule(
                 id: record.id,
                 userId: record.user_id,
+                channelId: record.channel_id,
                 title: record.title,
                 description: record.description,
                 location: record.location,
@@ -98,6 +104,7 @@ class ScheduleService: ObservableObject {
         let record = ScheduleRecord(
             id: UUID().uuidString,
             user_id: userId,
+            channel_id: request.channelId,
             title: request.title,
             description: request.description,
             location: request.location,
@@ -127,6 +134,7 @@ class ScheduleService: ObservableObject {
         let newSchedule = Schedule(
             id: createdRecord.id,
             userId: createdRecord.user_id,
+            channelId: createdRecord.channel_id,
             title: createdRecord.title,
             description: createdRecord.description,
             location: createdRecord.location,
@@ -169,6 +177,7 @@ class ScheduleService: ObservableObject {
         let updatedRecord = ScheduleRecord(
             id: existingRecord.id,
             user_id: existingRecord.user_id,
+            channel_id: existingRecord.channel_id,
             title: request.title ?? existingRecord.title,
             description: request.description ?? existingRecord.description,
             location: request.location ?? existingRecord.location,
@@ -199,6 +208,7 @@ class ScheduleService: ObservableObject {
         let updatedSchedule = Schedule(
             id: resultRecord.id,
             userId: resultRecord.user_id,
+            channelId: resultRecord.channel_id,
             title: resultRecord.title,
             description: resultRecord.description,
             location: resultRecord.location,
@@ -283,6 +293,7 @@ class ScheduleService: ObservableObject {
 struct ScheduleRecord: Codable {
     let id: String
     let user_id: String
+    let channel_id: String
     let title: String
     let description: String?
     let location: String?

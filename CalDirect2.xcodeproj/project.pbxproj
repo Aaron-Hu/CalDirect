@@ -27,6 +27,10 @@
 		A12CA03C2F1D080300CF92A6 /* ScheduleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12CA02C2F1D080300CF92A6 /* ScheduleListView.swift */; };
 		A12CA03D2F1D080300CF92A6 /* ScheduleEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12CA02D2F1D080300CF92A6 /* ScheduleEditView.swift */; };
 		A12CA03E2F1D080400CF92A6 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12CA02E2F1D080400CF92A6 /* SettingsView.swift */; };
+		A12CA0492F1D0B0000844AB2 /* Channel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12CA04A2F1D0B0000844AB2 /* Channel.swift */; };
+		A12CA04B2F1D0B1000844AB2 /* ChannelService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12CA04C2F1D0B1000844AB2 /* ChannelService.swift */; };
+		A12CA04D2F1D0B2000844AB2 /* AnalyticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12CA04E2F1D0B2000844AB2 /* AnalyticsService.swift */; };
+		A12CA04F2F1D0B3000844AB2 /* CreateChannelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A12CA0502F1D0B3000844AB2 /* CreateChannelView.swift */; };
 		A12CA0472F1D090000CF92A6 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = A12CA0452F1D090000CF92A6 /* Supabase */; };
 		A12CA0482F1D090100CF92A6 /* RevenueCat in Frameworks */ = {isa = PBXBuildFile; productRef = A12CA0462F1D090100CF92A6 /* RevenueCat */; };
 /* End PBXBuildFile section */
@@ -74,6 +78,10 @@
 		A12CA02C2F1D080300CF92A6 /* ScheduleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleListView.swift; sourceTree = "<group>"; };
 		A12CA02D2F1D080300CF92A6 /* ScheduleEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleEditView.swift; sourceTree = "<group>"; };
 		A12CA02E2F1D080400CF92A6 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		A12CA04A2F1D0B0000844AB2 /* Channel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Channel.swift; sourceTree = "<group>"; };
+		A12CA04C2F1D0B1000844AB2 /* ChannelService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelService.swift; sourceTree = "<group>"; };
+		A12CA04E2F1D0B2000844AB2 /* AnalyticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsService.swift; sourceTree = "<group>"; };
+		A12CA0502F1D0B3000844AB2 /* CreateChannelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateChannelView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -179,6 +187,7 @@
 				A12CA0222F1D080000CF92A6 /* Schedule.swift */,
 				A12CA0232F1D080000CF92A6 /* ShareLink.swift */,
 				A12CA0242F1D080000CF92A6 /* SubscriptionProduct.swift */,
+				A12CA04A2F1D0B0000844AB2 /* Channel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -189,6 +198,8 @@
 				A12CA0252F1D080100CF92A6 /* AuthService.swift */,
 				A12CA0262F1D080100CF92A6 /* ScheduleService.swift */,
 				A12CA0272F1D080100CF92A6 /* SubscriptionService.swift */,
+				A12CA04C2F1D0B1000844AB2 /* ChannelService.swift */,
+				A12CA04E2F1D0B2000844AB2 /* AnalyticsService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -199,10 +210,19 @@
 				A12CA0292F1D080200CF92A6 /* SignInView.swift */,
 				A12CA02A2F1D080200CF92A6 /* MainTabView.swift */,
 				A12CA02B2F1D080200CF92A6 /* ShareView.swift */,
+				A12CA0512F1D0B4000844AB2 /* Channel */,
 				A12CA0432F1D080300CF92A6 /* Schedule */,
 				A12CA0442F1D080400CF92A6 /* Settings */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		A12CA0512F1D0B4000844AB2 /* Channel */ = {
+			isa = PBXGroup;
+			children = (
+				A12CA0502F1D0B3000844AB2 /* CreateChannelView.swift */,
+			);
+			path = Channel;
 			sourceTree = "<group>";
 		};
 		A12CA0432F1D080300CF92A6 /* Schedule */ = {
@@ -362,15 +382,19 @@
 				A12CA0322F1D080000CF92A6 /* Schedule.swift in Sources */,
 				A12CA0332F1D080000CF92A6 /* ShareLink.swift in Sources */,
 				A12CA0342F1D080000CF92A6 /* SubscriptionProduct.swift in Sources */,
+				A12CA0492F1D0B0000844AB2 /* Channel.swift in Sources */,
 				A12CA0352F1D080100CF92A6 /* AuthService.swift in Sources */,
 				A12CA0362F1D080100CF92A6 /* ScheduleService.swift in Sources */,
 				A12CA0372F1D080100CF92A6 /* SubscriptionService.swift in Sources */,
+				A12CA04B2F1D0B1000844AB2 /* ChannelService.swift in Sources */,
+				A12CA04D2F1D0B2000844AB2 /* AnalyticsService.swift in Sources */,
 				A12CA0392F1D080200CF92A6 /* SignInView.swift in Sources */,
 				A12CA03A2F1D080200CF92A6 /* MainTabView.swift in Sources */,
 				A12CA03B2F1D080200CF92A6 /* ShareView.swift in Sources */,
 				A12CA03C2F1D080300CF92A6 /* ScheduleListView.swift in Sources */,
 				A12CA03D2F1D080300CF92A6 /* ScheduleEditView.swift in Sources */,
 				A12CA03E2F1D080400CF92A6 /* SettingsView.swift in Sources */,
+				A12CA04F2F1D0B3000844AB2 /* CreateChannelView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

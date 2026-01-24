@@ -37,6 +37,18 @@ struct AppUser: Codable, Identifiable {
     var calendarShareURL: String {
         return "https://caldirect.com/\(id)"
     }
+
+    // UI 测试用的模拟用户
+    static let mockUser = AppUser(
+        id: "mock-user-id",
+        email: "test@example.com",
+        displayName: "测试用户",
+        appleUserId: "test-apple-id",
+        subscriptionTier: .premium,
+        isActive: true,
+        createdAt: Date(),
+        updatedAt: Date()
+    )
 }
 
 // 用户创建请求

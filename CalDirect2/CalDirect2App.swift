@@ -13,8 +13,8 @@ struct CalDirect2App: App {
     @StateObject private var authService = AuthService()
 
     init() {
-        // 配置 RevenueCat
-        SubscriptionService.configure()
+        // 配置 RevenueCat - UI 测试期间暂时禁用
+        // SubscriptionService.configure()
     }
 
     var body: some Scene {

@@ -10,6 +10,7 @@ import Foundation
 struct Schedule: Identifiable, Codable, Equatable {
     let id: String
     let userId: String
+    let channelId: String // 所属频道
     var title: String
     var description: String?
     var location: String?
@@ -73,6 +74,7 @@ struct Schedule: Identifiable, Codable, Equatable {
 
 // 创建日程请求
 struct CreateScheduleRequest: Codable {
+    let channelId: String // 所属频道
     let title: String
     let description: String?
     let location: String?

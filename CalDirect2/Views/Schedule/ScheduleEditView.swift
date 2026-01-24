@@ -202,9 +202,11 @@ struct ScheduleEditView: View {
             do {
                 switch mode {
                 case .create:
-                    // TODO: 获取当前用户 ID
+                    // TODO: 获取当前用户 ID 和频道 ID
                     let userId = "mock-user-id"
+                    let channelId = "mock-channel-id"
                     let request = CreateScheduleRequest(
+                        channelId: channelId,
                         title: title,
                         description: scheduleDescription.isEmpty ? nil : scheduleDescription,
                         location: location.isEmpty ? nil : location,

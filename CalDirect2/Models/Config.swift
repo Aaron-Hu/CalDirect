@@ -9,8 +9,9 @@ import Foundation
 
 enum AppConfig {
     // Supabase 配置 - 请在 Supabase 控制台获取
-    static let supabaseURL = URL(string: "YOUR_SUPABASE_URL")!
-    static let supabaseAnonKey = "YOUR_SUPABASE_ANON_KEY"
+    // UI 测试期间使用模拟 URL，正式环境请替换为真实值
+    static let supabaseURL = URL(string: "https://mock.supabase.co")!
+    static let supabaseAnonKey = "mock-anon-key-for-ui-testing"
 
     // Cloudflare 配置
     static let baseURL = "https://caldirect.com"
@@ -31,6 +32,7 @@ enum AppConfig {
     // 数据库表名
     enum Tables {
         static let profiles = "profiles"
+        static let channels = "channels"
         static let schedules = "schedules"
         static let subscriptions = "subscriptions"
     }

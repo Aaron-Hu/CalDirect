@@ -2,7 +2,7 @@
 //  SettingsView.swift
 //  CalDirect2
 //
-//  设置页面
+//  设置页面 - iOS 规范设计
 //
 
 import SwiftUI
@@ -23,7 +23,9 @@ struct SettingsView: View {
                 generalSection
                 dangerZoneSection
             }
+            .listStyle(.insetGrouped)
             .navigationTitle("设置")
+            .navigationBarTitleDisplayMode(.large)
         }
         .sheet(isPresented: $showingSubscription) {
             SubscriptionView()
@@ -48,114 +50,172 @@ struct SettingsView: View {
         }
     }
 
+    // MARK: - 用户资料区域
+
     private var profileSection: some View {
         Section {
-            HStack(spacing: 16) {
-                Circle()
-                    .fill(Color.accentColor.opacity(0.2))
-                    .frame(width: 60, height: 60)
-                    .overlay {
-                        Image(systemName: "person.fill")
+            Button {
+
+            } label: {
+                HStack(spacing: 16) {
+                    // 头像
+                    ZStack {
+                        Circle()
+                            .fill(
+                                LinearGradient(
+                                    colors: [.blue.opacity(0.8), .purple.opacity(0.8)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                            .frame(width: 60, height: 60)
+
+                        Text((user.displayName ?? "K").prefix(1).uppercased())
                             .font(.title2)
-                            .foregroundStyle(Color.accentColor)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(.white)
                     }
 
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(user.displayName ?? "KOL")
-                        .font(.headline)
-                    Text(user.email ?? "未设置邮箱")
+                    // 信息
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(user.displayName ?? "KOL")
+                            .font(.body)
+                            .foregroundStyle(.primary)
+
+                        Text(user.email ?? "未设置邮箱")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Spacer()
+
+                    Image(systemName: "chevron.right")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.tertiary)
+                        .fontWeight(.semibold)
                 }
+                .padding(.vertical, 4)
             }
-            .padding(.vertical, 8)
         }
     }
 
+    // MARK: - 订阅区域
+
     private var subscriptionSection: some View {
-        Section {
+        Section("订阅") {
             Button {
                 showingSubscription = true
             } label: {
-                HStack {
-                    Label("订阅管理", systemImage: "crown.fill")
+                HStack(spacing: 16) {
+                    Image(systemName: "crown.fill")
+                        .font(.system(size: 20))
                         .foregroundStyle(.orange)
+                        .frame(width: 32)
+
+                    Text("订阅管理")
+                        .foregroundStyle(.primary)
+
                     Spacer()
+
                     Text(tierText)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 4)
+                        .background(Color.secondary.opacity(0.1))
+                        .clipShape(Capsule())
+
                     Image(systemName: "chevron.right")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundStyle(.tertiary)
+                        .fontWeight(.semibold)
                 }
+                .padding(.vertical, 4)
             }
 
-            HStack {
+            HStack(spacing: 16) {
+                Image(systemName: "chart.bar.fill")
+                    .font(.system(size: 20))
+                    .foregroundStyle(.blue)
+                    .frame(width: 32)
+
                 Text("免费日程额度")
+                    .foregroundStyle(.primary)
+
                 Spacer()
+
                 Text("10/10")
-                    .foregroundColor(.secondary)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
             }
-        } header: {
-            Text("订阅")
+            .padding(.vertical, 4)
         }
     }
+
+    // MARK: - 通用设置
 
     private var generalSection: some View {
-        Section {
-            HStack {
-                Label("帮助中心", systemImage: "questionmark.circle")
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+        Section("通用") {
+            SettingRow(icon: "questionmark.circle", color: .blue, title: "帮助中心")
+            SettingRow(icon: "hand.raised.fill", color: .purple, title: "隐私政策")
+            SettingRow(icon: "doc.text", color: .green, title: "服务条款")
 
-            HStack {
-                Label("隐私政策", systemImage: "hand.raised.fill")
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            HStack(spacing: 16) {
+                Image(systemName: "info.circle")
+                    .font(.system(size: 20))
+                    .foregroundStyle(.gray)
+                    .frame(width: 32)
 
-            HStack {
-                Label("服务条款", systemImage: "doc.text")
-                Spacer()
-                Image(systemName: "chevron.right")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+                Text("关于 CalDirect")
+                    .foregroundStyle(.primary)
 
-            HStack {
-                Label("关于 CalDirect", systemImage: "info.circle")
                 Spacer()
+
                 Text("v1.0.0")
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
             }
-        } header: {
-            Text("通用")
+            .padding(.vertical, 4)
         }
     }
 
+    // MARK: - 危险操作区域
+
     private var dangerZoneSection: some View {
-        Section {
+        Section("账号") {
             Button {
                 showingSignOutAlert = true
             } label: {
-                Label("退出登录", systemImage: "arrow.right.square")
-                    .foregroundColor(.orange)
+                HStack(spacing: 16) {
+                    Image(systemName: "arrow.right.square")
+                        .font(.system(size: 20))
+                        .foregroundStyle(.orange)
+                        .frame(width: 32)
+
+                    Text("退出登录")
+                        .foregroundStyle(.primary)
+
+                    Spacer()
+                }
+                .padding(.vertical, 4)
             }
 
             Button {
                 showingDeleteAlert = true
             } label: {
-                Label("删除账号", systemImage: "trash.fill")
-                    .foregroundColor(.red)
+                HStack(spacing: 16) {
+                    Image(systemName: "trash.fill")
+                        .font(.system(size: 20))
+                        .foregroundStyle(.red)
+                        .frame(width: 32)
+
+                    Text("删除账号")
+                        .foregroundStyle(.red)
+
+                    Spacer()
+                }
+                .padding(.vertical, 4)
             }
-        } header: {
-            Text("账号")
         }
     }
 
@@ -168,61 +228,110 @@ struct SettingsView: View {
     }
 }
 
-// 订阅管理视图
+// MARK: - 设置行组件
+
+struct SettingRow: View {
+    let icon: String
+    let color: Color
+    let title: String
+
+    var body: some View {
+        HStack(spacing: 16) {
+            Image(systemName: icon)
+                .font(.system(size: 20))
+                .foregroundStyle(color)
+                .frame(width: 32)
+
+            Text(title)
+                .foregroundStyle(.primary)
+
+            Spacer()
+
+            Image(systemName: "chevron.right")
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+                .fontWeight(.semibold)
+        }
+        .padding(.vertical, 4)
+    }
+}
+
+// MARK: - 订阅管理视图
+
 struct SubscriptionView: View {
     @Environment(\.dismiss) private var dismiss
     @StateObject private var subscriptionService = SubscriptionService.shared
+    @State private var selectedTier: AppUser.SubscriptionTier = .premium
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 24) {
-                    // 当前状态
-                    VStack(spacing: 8) {
-                        Image(systemName: "crown.fill")
-                            .font(.system(size: 50))
-                            .foregroundStyle(.orange)
-                        Text("升级你的账户")
-                            .font(.title2.bold())
-                        Text("解锁更多功能，管理无限日程")
-                            .foregroundColor(.secondary)
-                    }
-                    .padding(.top, 20)
-
-                    // 套餐选择
+            Form {
+                Section {
+                    // 推荐卡片
                     VStack(spacing: 16) {
-                        SubscriptionCard(
-                            title: "月度会员",
-                            price: "$9.99",
-                            period: "/月",
-                            features: ["无限日程数量", "30天历史记录", "高级自定义"],
-                            isRecommended: false
-                        )
+                        Image(systemName: "crown.fill")
+                            .font(.system(size: 44))
+                            .foregroundStyle(
+                                LinearGradient(
+                                    colors: [.orange, .yellow],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
 
-                        SubscriptionCard(
-                            title: "年度会员",
-                            price: "$79.99",
-                            period: "/年",
-                            features: ["无限日程数量", "永久历史记录", "高级自定义", "优先支持", "节省 33%"],
-                            isRecommended: true
-                        )
+                        Text("升级到 Pro")
+                            .font(.title2)
+                            .fontWeight(.bold)
 
-                        SubscriptionCard(
-                            title: "终身会员",
-                            price: "$199.99",
-                            period: "",
-                            features: ["一次购买，永久使用", "所有高级功能", "专属客服支持"],
-                            isRecommended: false
-                        )
+                        Text("解锁无限日程，享受完整功能")
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
                     }
-                    .padding(.horizontal)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 20)
+                }
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+
+                Section {
+                    SubscriptionOptionRow(
+                        title: "免费版",
+                        price: "¥0",
+                        period: "永久免费",
+                        features: ["10 个日程", "基础统计", "标准支持"],
+                        isSelected: selectedTier == .free
+                    ) {
+                        selectedTier = .free
+                    }
+
+                    SubscriptionOptionRow(
+                        title: "年度会员",
+                        price: "¥98",
+                        period: "/年",
+                        features: ["无限日程", "高级统计", "优先支持", "自定义主题"],
+                        isRecommended: true,
+                        isSelected: selectedTier == .premium
+                    ) {
+                        selectedTier = .premium
+                    }
+
+                    SubscriptionOptionRow(
+                        title: "终身会员",
+                        price: "¥298",
+                        period: "一次购买",
+                        features: ["所有高级功能", "终身免费更新", "专属客服"],
+                        isSelected: selectedTier == .lifetime
+                    ) {
+                        selectedTier = .lifetime
+                    }
                 }
             }
             .navigationTitle("订阅")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
-                    Button("关闭") {
+                    Button("完成") {
                         dismiss()
                     }
                 }
@@ -231,81 +340,103 @@ struct SubscriptionView: View {
     }
 }
 
-// 订阅卡片
-struct SubscriptionCard: View {
+// MARK: - 订阅选项行
+
+struct SubscriptionOptionRow: View {
     let title: String
     let price: String
     let period: String
     let features: [String]
     let isRecommended: Bool
+    let isSelected: Bool
+    let onTap: () -> Void
+
+    init(
+        title: String,
+        price: String,
+        period: String,
+        features: [String],
+        isRecommended: Bool = false,
+        isSelected: Bool,
+        onTap: @escaping () -> Void
+    ) {
+        self.title = title
+        self.price = price
+        self.period = period
+        self.features = features
+        self.isRecommended = isRecommended
+        self.isSelected = isSelected
+        self.onTap = onTap
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack {
-                Text(title)
-                    .font(.headline)
-                if isRecommended {
-                    Text("推荐")
-                        .font(.caption)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 2)
-                        .background(Color.orange)
-                        .foregroundColor(.white)
-                        .cornerRadius(4)
+        Button(action: onTap) {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack {
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+
+                    if isRecommended {
+                        Text("推荐")
+                            .font(.caption2)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(Color.orange)
+                            .clipShape(Capsule())
+                    }
+
+                    Spacer()
+
+                    if isSelected {
+                        Image(systemName: "checkmark.circle.fill")
+                            .foregroundStyle(.blue)
+                    }
                 }
-                Spacer()
-            }
 
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text(price)
-                    .font(.title2.bold())
-                Text(period)
-                    .foregroundColor(.secondary)
-            }
+                HStack(alignment: .firstTextBaseline, spacing: 2) {
+                    Text(price)
+                        .font(.title3)
+                        .fontWeight(.bold)
+                        .foregroundStyle(.primary)
 
-            VStack(alignment: .leading, spacing: 8) {
-                ForEach(features, id: \.self) { feature in
-                    HStack(spacing: 8) {
-                        Image(systemName: "checkmark")
-                            .font(.caption)
-                            .foregroundColor(.green)
-                        Text(feature)
-                            .font(.subheadline)
+                    Text(period)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+
+                VStack(alignment: .leading, spacing: 6) {
+                    ForEach(features, id: \.self) { feature in
+                        HStack(spacing: 8) {
+                            Image(systemName: "checkmark")
+                                .font(.caption2)
+                                .foregroundStyle(.green)
+                                .fontWeight(.bold)
+
+                            Text(feature)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                     }
                 }
             }
-
-            Button {
-
-            } label: {
-                Text("订阅")
-                    .frame(maxWidth: .infinity)
-            }
-            .buttonStyle(.borderedProminent)
+            .padding(.vertical, 12)
         }
-        .padding()
-        .background(Color(uiColor: .secondarySystemGroupedBackground))
-        .cornerRadius(12)
-        .overlay {
-            if isRecommended {
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(Color.orange, lineWidth: 2)
-            }
-        }
+        .buttonStyle(.plain)
     }
 }
 
 #Preview {
-    NavigationStack {
-        SettingsView(user: AppUser(
-            id: "1",
-            email: "test@example.com",
-            displayName: "Test User",
-            appleUserId: "123",
-            subscriptionTier: .free,
-            isActive: true,
-            createdAt: Date(),
-            updatedAt: Date()
-        ))
-    }
+    SettingsView(user: AppUser(
+        id: "1",
+        email: "test@example.com",
+        displayName: "Test User",
+        appleUserId: "123",
+        subscriptionTier: .free,
+        isActive: true,
+        createdAt: Date(),
+        updatedAt: Date()
+    ))
 }
